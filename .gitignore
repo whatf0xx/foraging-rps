@@ -1,0 +1,9 @@
+__pycache__/
+
+# symlinks I have locally that shouldn't be committed
+garg
+note.md
+vickery
+
+# the named output
+producer-scrounger-models.pdf
