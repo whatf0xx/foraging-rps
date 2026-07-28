@@ -37,7 +37,7 @@ i_p = f\varphi\left(a + \frac{1-a}{1+S}\right) = f\varphi\,\frac{aS+1}{1+S},
 i_s = f P \varphi\,\frac{1-a}{1+S}.
 $$
 
-A producer eats the first $a$ of its own find and shares the rest across the $1+S$ individuals with a claim on it. A scrounger eats only from the shared pool, which is fed by all $P$ producers. Setting $i_p = i_s$ gives Vickery's indifference point $q^* = 1 - a - 1/N$ — the fact that everything below is measured against.
+A producer eats the first $a$ of its own find and shares the rest across the $1+S$ individuals with a claim on it. A scrounger eats only from the shared pool, which is fed by all $P$ producers. Setting $i_p = i_s$ gives Vickery's indifference point $q^\ast = 1 - a - 1/N$ — the fact that everything below is measured against.
 
 **Resource equation, common to all models.** The society harvests at a rate proportional to the number of *producers* (scroungers find nothing themselves; they redistribute):
 
@@ -113,7 +113,7 @@ $$
 q = \frac{S}{P+S} \longrightarrow 1 - a ,
 $$
 
-exactly Vickery's $q^*$ in the large-$N$ limit. The composition equilibrates while the populations run away — the indifference point is an attractor **of the ratio**, not an equilibrium of the populations.
+exactly Vickery's $q^\ast$ in the limit of large $N$. The composition equilibrates while the populations run away — the indifference point is an attractor **of the ratio**, not an equilibrium of the populations.
 
 But it is never reached. Once $P > \lambda/f$ the resource decays super-exponentially, $\int \varphi\,\mathrm{d}t$ converges, so $\tau$ has a finite horizon and $(P,S)$ freeze. **The realised $q$ therefore stops short of $1-a$**, by an amount set by how much resource-time the society had before it ate its own resource.
 
@@ -150,32 +150,32 @@ Three, exactly as many as with a single $\mu$ — **separate rates create and de
 3. Coexistence:
 
 $$
-P^* = \frac{\lambda}{f}, \qquad
-S^* = \frac{1}{a}\left(\frac{(1-a)\,r\,\lambda}{f} - 1\right), \qquad
-\varphi^* = \frac{\lambda\mu_P - f\mu_S}{a\lambda f}.
+P^\ast = \frac{\lambda}{f}, \qquad
+S^\ast = \frac{1}{a}\left(\frac{(1-a)\,r\,\lambda}{f} - 1\right), \qquad
+\varphi^\ast = \frac{\lambda\mu_P - f\mu_S}{a\lambda f}.
 $$
 
-**$P^*$ is pinned by the resource's own turnover alone** — untouched by either mortality. This is the consumer–resource inversion: the consumer's stock is set by the resource's parameters and vice versa.
+**$P^\ast$ is pinned by the resource's own turnover alone** — untouched by either mortality. This is the consumer–resource inversion: the consumer's stock is set by the resource's parameters and vice versa.
 
 ### 2.3 It stops being an indifference condition
 
 Dividing the two per-capita balance conditions, the $\varphi$ and $(1+S)$ factors cancel and leave
 
 $$
-\boxed{\ \frac{i_p}{i_s} = \frac{\mu_P}{\mu_S} \quad\Longleftrightarrow\quad aS^* + 1 = (1-a)P^* r\ }
+\boxed{\ \frac{i_p}{i_s} = \frac{\mu_P}{\mu_S} \quad\Longleftrightarrow\quad aS^\ast + 1 = (1-a)P^\ast r\ }
 $$
 
 The equilibrium is no longer Vickery's *indifference* point. It is where the intake **ratio** offsets the mortality ratio: a strategy that dies faster must earn proportionally more to hold its share. In composition terms, with $N = P+S$,
 
 $$
-q^* = \frac{r(1-a) - 1/N}{a + r(1-a)} \;\xrightarrow[N\to\infty]{}\; \frac{r(1-a)}{a + r(1-a)} .
+q^\ast = \frac{r(1-a) - 1/N}{a + r(1-a)} \;\xrightarrow[N\to\infty]{}\; \frac{r(1-a)}{a + r(1-a)} .
 $$
 
-At $r = 1$ this collapses **identically** (verified symbolically, residual exactly 0) to $q^* = 1 - a - 1/N$ — Vickery's finite-$N$ result, not merely its large-$N$ limit, with $N$ now determined self-consistently rather than imposed.
+At $r = 1$ this collapses **identically** (verified symbolically, residual exactly 0) to $q^\ast = 1 - a - 1/N$ — Vickery's result at finite $N$, not merely its limit at large $N$, with $N$ now determined self-consistently rather than imposed.
 
 ### 2.4 Only the ratio matters for composition
 
-$S^*$ depends on $\mu_P, \mu_S$ **only through $r$**, and $P^*$ on neither. So $N^*$ and $q^*$ are functions of $r$ alone; the absolute mortality scale enters only $\varphi^*$, linearly. Doubling both rates doubles the standing resource and leaves the society's size and composition untouched. Keeping the rates separate is therefore worth it, but it is one meaningful knob ($r$) plus an overall scale — not two independent parameters.
+$S^\ast$ depends on $\mu_P, \mu_S$ **only through $r$**, and $P^\ast$ on neither. So $N^\ast$ and $q^\ast$ are functions of $r$ alone; the absolute mortality scale enters only $\varphi^\ast$, linearly. Doubling both rates doubles the standing resource and leaves the society's size and composition untouched. Keeping the rates separate is therefore worth it, but it is one meaningful knob ($r$) plus an overall scale — not two independent parameters.
 
 ### 2.5 Feasibility, and a counter-intuitive sign
 
@@ -185,16 +185,16 @@ $$
 (1-a)\,\lambda\,\mu_P > f\,\mu_S .
 $$
 
-**Raising producer mortality widens the scrounging niche.** $\mu_P$ sets the standing resource level ($\varphi^*$ rises with it) while $P^*$ stays pinned, so each surviving producer finds more and has more surplus to share.
+**Raising producer mortality widens the scrounging niche.** $\mu_P$ sets the standing resource level ($\varphi^\ast$ rises with it) while $P^\ast$ stays pinned, so each surviving producer finds more and has more surplus to share.
 
-⚠️ *Treat this as the result most likely to be an artefact.* It follows from $P^*$ being donor-controlled by the resource equation. It would change if producers also depressed the resource through handling time, or if $\lambda\varphi$ were logistic (see §4).
+⚠️ *Treat this as the result most likely to be an artefact.* It follows from $P^\ast$ being donor-controlled by the resource equation. It would change if producers also depressed the resource through handling time, or if $\lambda\varphi$ were logistic (see §4).
 
 ### 2.6 Stability
 
 The trace at the interior point is **exactly**
 
 $$
-\operatorname{tr} J^* = -\frac{S^*\mu_S}{1+S^*} < 0
+\operatorname{tr} J^\ast = -\frac{S^\ast\mu_S}{1+S^\ast} < 0
 $$
 
 (verified symbolically), so the equilibrium can never be a pure repeller. Full stability needs Routh–Hurwitz on $m^3 + c_1m^2 + c_2m + c_3$: $c_1, c_3 > 0$ and $c_1c_2 > c_3$. A scan of **1687 feasible parameter sets found 0 violations**.
@@ -203,7 +203,7 @@ $$
 
 $f=1$, $a=0.4$, $\lambda=4$:
 
-| $\mu_P$ | $\mu_S$ | $r$ | $\varphi^*$ | $P^*$ | $S^*$ | $q^*$ | eigenvalues |
+| $\mu_P$ | $\mu_S$ | $r$ | $\varphi^\ast$ | $P^\ast$ | $S^\ast$ | $q^\ast$ | eigenvalues |
 |---|---|---|---|---|---|---|---|
 | 0.2 | 0.2 | 1.00 | 0.3750 | 4 | 3.5 | 0.4667 | $-0.0197 \pm 0.8960i$, $-0.1162$ |
 | 0.4 | 0.2 | 2.00 | 0.8750 | 4 | 9.5 | 0.7037 | $-0.0116 \pm 1.2670i$, $-0.1578$ |
@@ -252,7 +252,7 @@ The limit of interest: the population is a single mass $N$, and every individual
 Free instantaneous switching means the composition is always at indifference, so $q$ ceases to be a state variable and becomes a function of $N$:
 
 $$
-q^*(N) = 1 - a - \frac{1}{N} .
+q^\ast(N) = 1 - a - \frac{1}{N} .
 $$
 
 Substituting back, $1 + S = N(1-a)$ and everything simplifies hard:
@@ -261,9 +261,9 @@ $$
 \boxed{\ P(N) = aN + 1, \qquad i(N,\varphi) = f\varphi\left(a + \frac{1}{N}\right)\ }
 $$
 
-(verified symbolically: $i_p = i_s = i$ at $q^*(N)$).
+(verified symbolically: at $q^\ast(N)$ the two intakes are equal, $i_p = i_s = i$).
 
-**Validity.** $q^* \ge 0$ needs $N \ge N_c := 1/(1-a)$. Below $N_c$ the group is too small for pooling to beat self-feeding — $i_p > i_s$ for every $q$ — and everyone produces. The two branches meet continuously (with a kink) at $N_c$:
+**Validity.** $q^\ast \ge 0$ needs $N \ge N_c := 1/(1-a)$. Below $N_c$ the group is too small for pooling to beat self-feeding — $i_p > i_s$ for every $q$ — and everyone produces. The two branches meet continuously (with a kink) at $N_c$:
 
 $$
 P(N) = \min\big(N,\; aN + 1\big).
@@ -291,8 +291,8 @@ The resource cannot tell the difference between a society of 4 producers and a s
 
 | | all-producer | scrounging blob |
 |---|---|---|
-| $N^*$ | $\lambda/f$ | $(\lambda - f)/(af)$ |
-| $\varphi^*$ | $\mu/f$ | $\mu(\lambda-f)/(af\lambda)$ |
+| $N^\ast$ | $\lambda/f$ | $(\lambda - f)/(af)$ |
+| $\varphi^\ast$ | $\mu/f$ | $\mu(\lambda-f)/(af\lambda)$ |
 | $\operatorname{tr}$ | $0$ | $-\mu f/\lambda$ |
 | $\det$ | $\lambda\mu$ | $\mu(\lambda - f)$ |
 | eigenvalues | $\pm i\sqrt{\lambda\mu}$ | complex pair, $\operatorname{Re} < 0$ |
@@ -303,10 +303,10 @@ Two consistency checks worth noting: the blob equilibrium coincides *exactly* wi
 Both ratios are the **same factor**:
 
 $$
-\frac{N^*_{\text{scr}}}{N^*_{\text{prod}}} = \frac{\varphi^*_{\text{scr}}}{\varphi^*_{\text{prod}}} = \frac{1 - f/\lambda}{a} \;>\; 1 \iff (1-a)\lambda > f .
+\frac{N^\ast_{\text{scr}}}{N^\ast_{\text{prod}}} = \frac{\varphi^\ast_{\text{scr}}}{\varphi^\ast_{\text{prod}}} = \frac{1 - f/\lambda}{a} \;>\; 1 \iff (1-a)\lambda > f .
 $$
 
-At $f=1, a=0.4, \lambda=4, \mu=0.2$: $N^*$ goes $4 \to 7.5$ and $\varphi^*$ goes $0.2 \to 0.375$, a factor $1.875$ in both. Per-capita footprint $fP/N$ falls from $f = 1$ to $f(a + 1/N) = 0.533$; per-capita standing resource $\varphi^*/N^* = \mu/\lambda$ is *identical* in both worlds.
+At $f=1, a=0.4, \lambda=4, \mu=0.2$: $N^\ast$ goes $4 \to 7.5$ and $\varphi^\ast$ goes $0.2 \to 0.375$, a factor $1.875$ in both. Per-capita footprint $fP/N$ falls from $f = 1$ to $f(a + 1/N) = 0.533$; per-capita standing resource $\varphi^\ast/N^\ast = \mu/\lambda$ is *identical* in both worlds.
 
 ## 4. Model C′ — logistic resource, where depletion means something
 
@@ -316,25 +316,25 @@ $$
 \frac{\mathrm{d}\varphi}{\mathrm{d}t} = \lambda\varphi\left(1 - \frac{\varphi}{K}\right) - fP(N)\varphi ,
 $$
 
-and $\varphi^*/K$ — the fraction of the pristine stock left standing — becomes an honest depletion measure.
+and $\varphi^\ast/K$ — the fraction of the pristine stock left standing — becomes an honest depletion measure.
 
-**All-producer.** $\varphi^* = \mu/f$ (unchanged by $K$), $N^* = \dfrac{\lambda(Kf-\mu)}{Kf^2}$.
+**All-producer.** $\varphi^\ast = \mu/f$ (unchanged by $K$), $N^\ast = \dfrac{\lambda(Kf-\mu)}{Kf^2}$.
 
 **Blob.** With $u = aN+1$, the equilibrium conditions $f\varphi u = \mu N$ and $\varphi = K(1 - fu/\lambda)$ give a quadratic
 
 $$
 \frac{af^2K}{\lambda}u^2 - (afK - \mu)u - \mu = 0,
 \qquad
-N^* = \frac{u^*-1}{a},
+N^\ast = \frac{u^\ast-1}{a},
 \qquad
-\varphi^* = K\left(1 - \frac{fu^*}{\lambda}\right),
+\varphi^\ast = K\left(1 - \frac{fu^\ast}{\lambda}\right),
 $$
 
 taking the positive root. (`sympy` returns an equivalent but much uglier closed form; the quadratic in $u$ is the reproducible version.)
 
 At $f=1, a=0.4, \lambda=4, \mu=0.2, K=1$:
 
-| world | $N^*$ | $\varphi^*$ | $\varphi^*/K$ | $q^*$ | $fP/N$ | eigenvalues |
+| world | $N^\ast$ | $\varphi^\ast$ | $\varphi^\ast/K$ | $q^\ast$ | $fP/N$ | eigenvalues |
 |---|---|---|---|---|---|---|
 | all-producer | 3.200 | 0.200 | **20.0%** | 0 | 1.000 | $-0.400 \pm 0.693i$ (spiral) |
 | scrounging | 4.330 | 0.317 | **31.7%** | 0.369 | 0.631 | $-0.568, -0.773$ (node) |
@@ -345,7 +345,7 @@ At $f=1, a=0.4, \lambda=4, \mu=0.2, K=1$:
 
 This is the conceptual core, and it is worth stating precisely because the obvious phrasings of it are wrong.
 
-**Scrounging does not reduce the harvest.** At equilibrium the resource pins total harvest pressure at $fP^* = \lambda$ (exponential) or $\lambda(1 - \varphi^*/K)$ (logistic), in *both* worlds. A scrounging society harvests just as hard as an all-producer one — harder in absolute terms, in fact, because it does so from a larger standing stock.
+**Scrounging does not reduce the harvest.** At equilibrium the resource pins total harvest pressure at $fP^\ast = \lambda$ (exponential) or $\lambda(1 - \varphi^\ast/K)$ (logistic), in *both* worlds. A scrounging society harvests just as hard as an all-producer one — harder in absolute terms, in fact, because it does so from a larger standing stock.
 
 **What scrounging changes is the exchange rate between population and harvest pressure.** Because $P(N) = aN + 1$,
 
@@ -356,10 +356,10 @@ $$
 A fraction $(1-a)$ of every additional person is absorbed into the scrounger class and costs the resource **nothing**. Equivalently, the same harvest supports
 
 $$
-N^* = \frac{P^* - 1}{a} \quad\text{instead of}\quad N^* = P^* .
+N^\ast = \frac{P^\ast - 1}{a} \quad\text{instead of}\quad N^\ast = P^\ast .
 $$
 
-The buffer's standing size is $S^* = N^*(1-a) - 1$.
+The buffer's standing size is $S^\ast = N^\ast(1-a) - 1$.
 
 **The dynamic version is the stronger claim.** When $N$ overshoots, the surplus population goes into *scrounging* rather than producing, so harvest pressure does not overshoot with it. The scrounger class absorbs population fluctuations without transmitting them to the resource. Quantitatively:
 
@@ -376,7 +376,7 @@ The buffer's standing size is $S^* = N^*(1-a) - 1$.
 
 Scan $a$ in Model C′ ($f=1,\lambda=4,\mu=0.2,K=1$):
 
-| $a$ | $N^*$ | $\varphi^*/K$ | $q^*$ |
+| $a$ | $N^\ast$ | $\varphi^\ast/K$ | $q^\ast$ |
 |---|---|---|---|
 | $\to 0$ | 3.750 | 0.750 | → 0.733 |
 | 0.02 | 3.939 | 0.730 | 0.726 |
@@ -390,7 +390,7 @@ Scan $a$ in Model C′ ($f=1,\lambda=4,\mu=0.2,K=1$):
 | 0.40 | 4.330 | 0.317 | 0.369 |
 | 0.50 | 3.887 | 0.264 | 0.243 |
 | 0.60 | 3.495 | 0.226 | 0.114 |
-| 0.6875 | 3.200 | — | 0 (boundary, $N^* = N_c$) |
+| 0.6875 | 3.200 | — | 0 (boundary, $N^\ast = N_c$) |
 
 Two things fall out.
 
@@ -399,24 +399,24 @@ Two things fall out.
 $$
 a_\text{opt} = \frac{2\mu(\lambda-2f)}{f\lambda K},
 \qquad
-N^*_\text{max} = \frac{\lambda K}{4\mu},
+N^\ast_\text{max} = \frac{\lambda K}{4\mu},
 \qquad
-\varphi^* = \frac{K}{2}.
+\varphi^\ast = \frac{K}{2}.
 $$
 
-At the optimum $aN^*+1 = \lambda/(2f)$, so $fP^* = \lambda/2$ and the stock sits at exactly half of carrying capacity: **the population-maximising finder's share is precisely the one that holds the resource at maximum sustainable yield**, harvest $\lambda K/4$. At the baseline parameters $a_\text{opt} = 0.2$, $N^* = 5$, $\varphi^*/K = 0.5$. (An earlier golden-section search reported $a \approx 0.195$, $N^* = 4.9992$; the maximum is quadratic and flat enough that a double-precision search wanders — use the closed form.) The finder's share is a genuine trade-off, not something to minimise. Too large and pooling stops paying — at $a = 0.6875$ the scrounger class vanishes entirely and the blob merges back into the all-producer world at $N^* = N_c = 3.2$. Too small and the finder cannot retain enough to keep producing worthwhile, so the producer core — and with it the whole group's intake — shrinks toward $N^* \to fK(1-f/\lambda)/\mu = 3.75$.
+At the optimum $aN^\ast+1 = \lambda/(2f)$, so $fP^\ast = \lambda/2$ and the stock sits at exactly half of carrying capacity: **the population-maximising finder's share is precisely the one that holds the resource at maximum sustainable yield**, harvest $\lambda K/4$. At the baseline parameters $a_\text{opt} = 0.2$, $N^\ast = 5$, $\varphi^\ast/K = 0.5$. (An earlier golden-section search reported $a \approx 0.195$, $N^\ast = 4.9992$; the maximum is quadratic and flat enough that a double-precision search wanders — use the closed form.) The finder's share is a genuine trade-off, not something to minimise. Too large and pooling stops paying — at $a = 0.6875$ the scrounger class vanishes entirely and the blob merges back into the all-producer world at $N^\ast = N_c = 3.2$. Too small and the finder cannot retain enough to keep producing worthwhile, so the producer core — and with it the whole group's intake — shrinks toward $N^\ast \to fK(1-f/\lambda)/\mu = 3.75$.
 
-**(ii) $\varphi^*/K$ falls monotonically in $a$ across the entire feasible range.** The resource-sparing optimum is $a \to 0$, giving $\varphi^*/K \to 1 - f/\lambda = 0.75$.
+**(ii) $\varphi^\ast/K$ falls monotonically in $a$ across the entire feasible range.** The resource-sparing optimum is $a \to 0$, giving $\varphi^\ast/K \to 1 - f/\lambda = 0.75$.
 
 $$
-\underbrace{a = 0.2}_{\text{max population: } N^*=5.00,\ \varphi^*/K=0.50}
+\underbrace{a = 0.2}_{\text{max population: } N^\ast=5.00,\ \varphi^\ast/K=0.50}
 \qquad\ne\qquad
-\underbrace{a \to 0}_{\text{max conservation: } N^*=3.75,\ \varphi^*/K=0.75}
+\underbrace{a \to 0}_{\text{max conservation: } N^\ast=3.75,\ \varphi^\ast/K=0.75}
 $$
 
-**Both still beat the all-producer world on both counts** ($N^* = 3.2$, $\varphi^*/K = 0.20$) — so the case for *some* scrounging is unambiguous. The disagreement is about *how much*. A society tuned to maximise its own numbers leaves exactly half the resource standing; one tuned to spare the resource carries 25% fewer people. There is no $a$ that does both, and the gap between them is the interesting object: this is a genuine, endogenous conflict between group size and resource conservation, generated purely by the sharing rule, with no external ecological cost imposed anywhere in the model.
+**Both still beat the all-producer world on both counts** ($N^\ast = 3.2$, $\varphi^\ast/K = 0.20$) — so the case for *some* scrounging is unambiguous. The disagreement is about *how much*. A society tuned to maximise its own numbers leaves exactly half the resource standing; one tuned to spare the resource carries 25% fewer people. There is no $a$ that does both, and the gap between them is the interesting object: this is a genuine, endogenous conflict between group size and resource conservation, generated purely by the sharing rule, with no external ecological cost imposed anywhere in the model.
 
-Note also that this conflict is invisible in the exponential model, where $N^*$ and $\varphi^*$ move by the *same* factor $(1-f/\lambda)/a$ and both are maximised by $a \to 0$. **A carrying capacity is required for the two objectives to separate**, which is the main reason Model C′ earns its place.
+Note also that this conflict is invisible in the exponential model, where $N^\ast$ and $\varphi^\ast$ move by the *same* factor $(1-f/\lambda)/a$ and both are maximised by $a \to 0$. **A carrying capacity is required for the two objectives to separate**, which is the main reason Model C′ earns its place.
 
 ## 7. Simulations needed to validate the properties
 
@@ -428,7 +428,7 @@ Each entry: what to run, what to measure, what it should show, and how it can mi
 - **Measure.** $H = (1-a)P - aS - \ln S$ along the trajectory; final $(P,S)$; $q_\infty$.
 - **Expect.** $H$ constant to integration error ($3.03573$ throughout); $\varphi \to 0$ super-exponentially once $P > \lambda/f$; $P, S$ converging to finite limits; $q_\infty < 1-a$ strictly.
 - **Also run.** A $\lambda$ sweep ($0.5 \to 8$) to show $q_\infty \to 1-a$ from below as resource-time grows.
-- **Pitfall.** $\varphi$ underflows to denormals (~$10^{-322}$) by $t \approx 200$. Harmless here — the populations have already frozen — but do not read the underflow as a numerical failure, and do not use $\varphi$ in a relative-error convergence test.
+- **Pitfall.** $\varphi$ underflows to denormals of order $10^{-322}$ by $t \approx 200$. Harmless here — the populations have already frozen — but do not read the underflow as a numerical failure, and do not use $\varphi$ in a relative-error convergence test.
 
 ### 7.2 Model B — Routh–Hurwitz over the feasible region
 
@@ -454,12 +454,12 @@ $$
 
 which conserves $N$ under switching, and check $\kappa \to \infty$ recovers the blob.
 
-- **The right measure: the slaving gap.** $\sup_t |q(t) - q^*(N(t))|$, started *on* the slow manifold ($q(0) = q^*(N(0))$ exactly, e.g. $N_0 = 6$, $\varphi_0 = 0.375$), measured over $t \in [5, 120]$ so no initial layer contaminates it.
+- **The right measure: the slaving gap.** $\sup_t |q(t) - q^\ast(N(t))|$, started *on* the slow manifold ($q(0) = q^\ast(N(0))$ exactly, e.g. $N_0 = 6$, $\varphi_0 = 0.375$), measured over $t \in [5, 120]$ so no initial layer contaminates it.
 - **Expect.** Asymptotic $1/\kappa$ decay:
 
   | $\kappa$ | 1 | 3 | 10 | 30 | 100 | 300 |
   |---|---|---|---|---|---|---|
-  | $\sup\lvert q-q^*\rvert$ | 1.41e-2 | 1.44e-2 | 1.08e-2 | 5.49e-3 | 1.97e-3 | 6.91e-4 |
+  | $\sup\lvert q-q^\ast\rvert$ | 1.41e-2 | 1.44e-2 | 1.08e-2 | 5.49e-3 | 1.97e-3 | 6.91e-4 |
   | ratio to previous | — | 0.98 | 1.34 | 1.96 | 2.79 | 2.85 |
 
   The ratio approaches the $\kappa$ ratio ($\approx 3$) only for $\kappa \gtrsim 30$. Below that it **saturates**: switching is no faster than birth and death, there is no timescale separation, and the blob is simply not the right reduction. Report the limit with that condition attached.
@@ -471,33 +471,33 @@ which conserves $N$ under switching, and check $\kappa \to \infty$ recovers the 
 ### 7.5 Model C — the buffer claim
 
 - **Run.** Both worlds from the *same* initial condition ($N=2, \varphi=0.6$), $T = 4000$, $\mathrm{d}t = 10^{-3}$, with $P(N) = \min(N, aN+1)$ vs $P(N) = N$ as the only difference.
-- **Measure.** $\min \varphi$ **windowed** — $[0,200], [200,1000], [1000,2000], [2000,4000]$ — not globally. Also peak $N$ and the settled $(N^*, \varphi^*)$.
+- **Measure.** $\min \varphi$ **windowed** — $[0,200], [200,1000], [1000,2000], [2000,4000]$ — not globally. Also peak $N$ and the settled $(N^\ast, \varphi^\ast)$.
 - **Expect.** All-producer: the same minimum $0.000629$ in every window (a conservative cycle recurs exactly). Scrounging: $0.000740$ in the first window, then $\ge 0.3655$, settling at $0.375$.
 - **Pitfall.** A *global* $\min\varphi$ over the whole run shows $0.000629$ vs $0.000740$ and appears to refute the thesis. The windowing is what carries the argument; report it that way or the claim is overstated.
 
 ### 7.6 Model C′ — the two optima
 
 - **Run.** No integration needed: solve the equilibrium quadratic for a grid of $a$. Solve it in $N$, not in $u = aN+1$: $u \to 1$ as $a \to 0$, so recovering $N = (u-1)/a$ cancels catastrophically in exactly the limit that matters.
-- **Measure.** $N^*(a)$ and $\varphi^*(a)/K$ on the same grid, plus the feasibility boundary where $q^* = 0$.
-- **Expect.** $N^*$ peaked at $a = 0.2$ with $N^* = 5$; $\varphi^*/K$ monotone decreasing; boundary at $a = 0.6875$ where $N^* = N_c = 3.2$ meets the all-producer solution.
-- **Pitfall.** Two of them. The quadratic has two roots; select the one with $N^* > 0$, $\varphi^* > 0$ **and** $q^*(N^*) \ge 0$. Points failing the last condition are not "infeasible" — they are in the all-producer regime and must be evaluated with $P(N) = N$ instead. And **do not locate the optimum numerically**: $N^*(a_\text{opt} \pm 10^{-4})$ differs from $N^*_\text{max}$ by $\sim 10^{-9}$, so a golden-section search in double precision returns a spurious answer. Use the closed form and treat the search as a sanity check only.
+- **Measure.** $N^\ast(a)$ and $\varphi^\ast(a)/K$ on the same grid, plus the feasibility boundary where $q^\ast = 0$.
+- **Expect.** $N^\ast$ peaked at $a = 0.2$ with $N^\ast = 5$; $\varphi^\ast/K$ monotone decreasing; boundary at $a = 0.6875$ where $N^\ast = N_c = 3.2$ meets the all-producer solution.
+- **Pitfall.** Two of them. The quadratic has two roots; select the one with $N^\ast > 0$, $\varphi^\ast > 0$ **and** $q^\ast(N^\ast) \ge 0$. Points failing the last condition are not "infeasible" — they are in the all-producer regime and must be evaluated with $P(N) = N$ instead. And **do not locate the optimum numerically**: $N^\ast(a_\text{opt} \pm 10^{-4})$ differs from $N^\ast_\text{max}$ by $\sim 10^{-9}$, so a golden-section search in double precision returns a spurious answer. Use the closed form and treat the search as a sanity check only.
 
 ### 7.7 Cross-model consistency checks
 
 Cheap, and they caught real errors:
 
-- Model B at $\mu_P = \mu_S = \mu$ must reproduce Model C's equilibrium exactly: $N^* = (\lambda-f)/(af)$, $\varphi^* = \mu(\lambda-f)/(af\lambda)$. ✔
-- Model B's coexistence condition must be *identically* Vickery's $q^* = 1-a-1/N$ at finite $N$ (symbolic residual exactly 0). ✔
-- Model C's regime boundary $N^* > N_c$ must coincide with Model B's feasibility $(1-a)\lambda > f$. ✔
+- Model B at $\mu_P = \mu_S = \mu$ must reproduce Model C's equilibrium exactly: $N^\ast = (\lambda-f)/(af)$, $\varphi^\ast = \mu(\lambda-f)/(af\lambda)$. ✔
+- Model B's coexistence condition must be *identically* Vickery's $q^\ast = 1-a-1/N$ at finite $N$ (symbolic residual exactly 0). ✔
+- Model C's regime boundary $N^\ast > N_c$ must coincide with Model B's feasibility $(1-a)\lambda > f$. ✔
 - Model A's $\varphi = 0$ plane must be invariant and pointwise stationary. ✔
 
 ## 8. Caveats and open threads
 
-1. **No strategy switching in Models A/B.** $S = 0$ is invariant there, so composition changes only through differential births and deaths. Model C is the opposite extreme (instantaneous switching). The finite-$\kappa$ imitation dynamic of §7.4 interpolates and is the natural place to look for anything the two extremes miss.
-2. **Donor-controlled resource.** $P^* = \lambda/f$ is pinned by the resource equation alone, which drives the counter-intuitive sign in §2.5. Handling time (a Holling type-II functional response) would break the pinning and is the first thing to test if that result matters.
+1. **No strategy switching in Models A/B.** $S = 0$ is invariant there, so composition changes only through differential births and deaths. Model C is the opposite extreme (instantaneous switching). The imitation dynamic at finite $\kappa$ in §7.4 interpolates and is the natural place to look for anything the two extremes miss.
+2. **Donor-controlled resource.** $P^\ast = \lambda/f$ is pinned by the resource equation alone, which drives the counter-intuitive sign in §2.5. Handling time (a Holling type-II functional response) would break the pinning and is the first thing to test if that result matters.
 3. **The exponential resource hides the interesting conflict.** §6 exists only because of $K$. Any claim about "preventing depletion" needs a carrying capacity to be meaningful at all.
 4. **The buffer argument is about recurrence, not worst case** (§5). Making it a survival claim requires demographic stochasticity.
-5. **$1 + S$ vs $1 + Nq$.** The sharing denominator is inherited from [[@vickeryProducersScroungersGroup1991]] as a headcount with a claim on the find. In continuous population terms this is an approximation; a mechanistic derivation of the share denominator would be worth doing before pushing the small-$N$ behaviour (where the $+1$ dominates) too hard.
+5. **$1 + S$ vs $1 + Nq$.** The sharing denominator is inherited from [[@vickeryProducersScroungersGroup1991]] as a headcount with a claim on the find. In continuous population terms this is an approximation; a mechanistic derivation of the share denominator would be worth doing before pushing the behaviour at small $N$, where the $+1$ dominates, too hard.
 6. **Not tested:** spatial structure, group-size effects on $f$, resource heterogeneity, or any cost of scrounging beyond $\mu_S$.
 
 ## Appendix: reference results for regression testing
@@ -508,13 +508,13 @@ Baseline $f = 1$, $a = 0.4$, $\lambda = 4$, $\mu = \mu_P = \mu_S = 0.2$, $K = 1$
 |---|---|
 | Model A, $H$ along trajectory ($\lambda=1$) | 3.03573 (constant) |
 | Model A, $q_\infty$ ($\lambda = 1$) | 0.11600 |
-| Model B, coexistence | $(\varphi,P,S) = (0.375, 4, 3.5)$, $q^* = 0.4667$ |
+| Model B, coexistence | $(\varphi,P,S) = (0.375, 4, 3.5)$, $q^\ast = 0.4667$ |
 | Model B, eigenvalues there | $-0.0197 \pm 0.8960i$, $-0.1162$ |
 | Model B, Routh–Hurwitz scan | 1687 feasible, 0 violations |
 | Model B, $\langle\varphi P\rangle$ on LV cycle | 0.80033 (predicted 0.8) |
-| Model C, all-producer | $N^* = 4$, $\varphi^* = 0.2$, $\pm 0.8944i$ |
-| Model C, blob | $N^* = 7.5$, $\varphi^* = 0.375$, trace $-0.05$ |
-| Model C′, all-producer | $N^* = 3.2$, $\varphi^*/K = 0.200$ |
-| Model C′, blob | $N^* = 4.3301$, $\varphi^*/K = 0.3170$, $q^* = 0.3691$ |
-| Model C′, population optimum | $a = 0.2$, $N^* = 5$ (both exact) |
+| Model C, all-producer | $N^\ast = 4$, $\varphi^\ast = 0.2$, $\pm 0.8944i$ |
+| Model C, blob | $N^\ast = 7.5$, $\varphi^\ast = 0.375$, trace $-0.05$ |
+| Model C′, all-producer | $N^\ast = 3.2$, $\varphi^\ast/K = 0.200$ |
+| Model C′, blob | $N^\ast = 4.3301$, $\varphi^\ast/K = 0.3170$, $q^\ast = 0.3691$ |
+| Model C′, population optimum | $a = 0.2$, $N^\ast = 5$ (both exact) |
 | Model C′, feasibility boundary | $a = 0.6875$ |

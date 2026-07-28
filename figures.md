@@ -66,11 +66,11 @@ world, purple for aggregates (total population, running averages).
 | 2 | `modelA_sweep.svg` | `fig_modelA_sweep()` | Seven Model A runs, $\lambda \in [0.25, 16]$, reporting only $q_\infty$ |
 | 3 | `modelB.svg` | `fig_modelB()` | Model B, $T=600$; panel (a) plots only $t \le 150$ |
 | 4 | `invasion.svg` | `fig_invasion()` | Lotka–Volterra face $S=0$, $T=4000$, $\mathrm{d}t=2\times10^{-3}$, accumulating $\int\varphi P\,\mathrm{d}t$ inline |
-| 5 | `mortality.svg` | `fig_mortality()` | No integration — closed-form $S^*(\mu_P)$, $\varphi^*(\mu_P)$ |
+| 5 | `mortality.svg` | `fig_mortality()` | No integration — closed-form $S^\ast(\mu_P)$, $\varphi^\ast(\mu_P)$ |
 | 6 | `PofN.svg` | `fig_PofN()` | No integration — just $P(N) = \min(N, aN+1)$ |
 | 7 | `buffer.svg` | `fig_buffer()` | **Both worlds**, Model C, $T=4000$, $\mathrm{d}t=10^{-3}$; windowed minima computed on the full trace |
 | 8 | `portrait.svg` | `fig_portrait()` | Model C phase portraits, 3 orbits + 1 spiral |
-| 9 | `kappa.svg` | `fig_kappa()` | Six runs of the finite-$\kappa$ imitation model @ $\mathrm{d}t = \min(2\times10^{-4}, 0.02/\kappa)$ |
+| 9 | `kappa.svg` | `fig_kappa()` | Six runs of the imitation model at finite $\kappa$, with $\mathrm{d}t = \min(2\times10^{-4}, 0.02/\kappa)$ |
 | 10 | `optima.svg` | `fig_optima()` | 800-point `a` scan of Model C′ via `eq_logistic()`, plus the closed-form optimum |
 | 11 | `logistic.svg` | `fig_logistic()` | Model C′ phase portraits, 2 initial conditions per world |
 
@@ -104,35 +104,35 @@ closed form derived in §7.1 of the document,
 $$
 a_{\mathrm{opt}} = \frac{2\mu(\lambda - 2f)}{f\lambda K},
 \qquad
-N^*_{\max} = \frac{\lambda K}{4\mu},
+N^\ast_{\max} = \frac{\lambda K}{4\mu},
 \qquad
-\varphi^* = \frac{K}{2},
+\varphi^\ast = \frac{K}{2},
 $$
 
 and the golden-section search in `fig_optima()` runs only as an assertion
 against it. This matters: the maximum is quadratic and extremely flat, so
-$N^*(a_{\mathrm{opt}} \pm 10^{-4})$ differs from $N^*_{\max}$ by $\sim 10^{-9}$
+$N^\ast(a_{\mathrm{opt}} \pm 10^{-4})$ differs from $N^\ast_{\max}$ by $\sim 10^{-9}$
 and a search in double precision wanders on rounding noise. An earlier pass that
-trusted the search reported a spurious optimum at $a = 0.195$, $N^* = 4.9992$;
+trusted the search reported a spurious optimum at $a = 0.195$, $N^\ast = 4.9992$;
 the correct values at the baseline parameters are exactly $a = 0.2$ and
-$N^* = 5$. The assertion tolerance is $10^{-4}$ for exactly this reason — a
+$N^\ast = 5$. The assertion tolerance is $10^{-4}$ for exactly this reason — a
 tighter one fails on noise, not on error.
 
 **`eq_logistic()` solves a quadratic in $N$, not in $u = aN+1$.** The
 $u$-quadratic is tidier to write down, but $u \to 1$ as $a \to 0$, so recovering
 $N = (u-1)/a$ cancels catastrophically in precisely the limit Figure 10 needs.
 The $N$-quadratic degenerates gracefully instead: its leading coefficient
-$\to 0$ and the root becomes the linear one, $N^* = fK(1-f/\lambda)/\mu$.
+$\to 0$ and the root becomes the linear one, $N^\ast = fK(1-f/\lambda)/\mu$.
 
 **Regime selection.** `eq_logistic()` returns the blob branch only if
-$N^* \ge N_c = 1/(1-a)$, and otherwise falls back to the all-producer branch.
+$N^\ast \ge N_c = 1/(1-a)$, and otherwise falls back to the all-producer branch.
 Points failing that test are not infeasible — they are in the all-producer
 regime and must be evaluated with $P(N) = N$. This is what produces the flat
 right-hand tail of both curves in Figure 10(a) beyond $a = 0.6875$.
 
-**Denormals in Model A.** $\varphi$ underflows to ~$10^{-322}$ by $t \approx
-200$. Figure 1(a) clips the plotted values at $10^{-30}$ and shows only
-$t \le 18$; the underflow is harmless because the populations have long since
+**Denormals in Model A.** $\varphi$ underflows to denormals of order
+$10^{-322}$ by $t \approx 200$. Figure 1(a) clips the plotted values at
+$10^{-30}$ and shows only $t \le 18$; the underflow is harmless because the populations have long since
 frozen, but do not use $\varphi$ in a relative-error test after that point.
 
 ## Runtime

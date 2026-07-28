@@ -10,7 +10,7 @@ standing stock instead of being imposed on it.
 ## The question
 
 Vickery et al. treat group size $N$ as given and ask what fraction $q$ should
-scrounge; the answer is the indifference point $q^* = 1 - a - 1/N$, where $a$ is
+scrounge; the answer is the indifference point $q^\ast = 1 - a - 1/N$, where $a$ is
 the finder's share. Once the resource is dynamical, $N$ stops being a parameter,
 and a different question becomes available:
 
@@ -20,7 +20,7 @@ and a different question becomes available:
 ## The finding
 
 **Scrounging does not reduce the harvest.** At equilibrium the resource pins
-total harvest pressure at $fP^* = \lambda$ regardless of how the society is
+total harvest pressure at $fP^\ast = \lambda$ regardless of how the society is
 organised. A scrounging society harvests just as hard; in absolute terms harder,
 because it does so from a larger standing stock.
 
@@ -52,18 +52,18 @@ by $a \to 0$ and there is no conflict to find.
 
 ![The two optima](figs/optima.png)
 
-Population $N^*$ has an interior optimum; conservation $\varphi^*/K$ does not.
+Population $N^\ast$ has an interior optimum; conservation $\varphi^\ast/K$ does not.
 The optimum is exact:
 
 $$
 a_\text{opt} = \frac{2\mu(\lambda - 2f)}{f\lambda K},
 \qquad
-N^*_\text{max} = \frac{\lambda K}{4\mu},
+N^\ast_\text{max} = \frac{\lambda K}{4\mu},
 \qquad
-\varphi^* = \frac{K}{2}.
+\varphi^\ast = \frac{K}{2}.
 $$
 
-At that point $fP^* = \lambda/2$, so **the population-maximising finder's share
+At that point $fP^\ast = \lambda/2$, so **the population-maximising finder's share
 is precisely the one that holds the resource at maximum sustainable yield.**
 This is not built in anywhere; it falls out of the sharing rule.
 
@@ -130,8 +130,8 @@ The symbolic work is independent of the figures and prints its own results:
 
 All three scripts assert their own key results, so a silent failure is unlikely:
 `dpa.py` checks that $H$ is conserved and that the coexistence condition reduces
-*identically* to Vickery's $q^*$ at $\mu_P = \mu_S$; `blob.py` checks that
-$i_p = i_s$ at $q^*(N)$; `figs.py` checks the closed-form optimum against a
+*identically* to Vickery's $q^\ast$ at $\mu_P = \mu_S$; `blob.py` checks that
+$i_p = i_s$ at $q^\ast(N)$; `figs.py` checks the closed-form optimum against a
 golden-section search.
 
 Numerics are hand-rolled fixed-step RK4 in pure Python throughout, so the models
@@ -146,7 +146,7 @@ anything:
 - **The buffer argument is about recurrence and steady state, not worst case.**
   Turning it into a survival claim needs demographic stochasticity, where the
   recurring minimum is what generates extinction risk.
-- **$P^* = \lambda/f$ is donor-controlled** — pinned by the resource equation
+- **$P^\ast = \lambda/f$ is donor-controlled** — pinned by the resource equation
   alone. This drives the counter-intuitive result that raising producer
   mortality *widens* the scrounging niche, and it is the first thing that would
   change under a Holling type-II functional response.
