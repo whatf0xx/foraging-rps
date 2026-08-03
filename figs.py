@@ -747,6 +747,349 @@ def fig_logistic():
     save(fig, "logistic")
 
 
+# ===========================================================================
+# FIGURE 12 -- Model D: channels decouple, even numerically
+# ===========================================================================
+
+def rhs_channel_log(y, p):
+    """one channel of Model D, logistic resource -- literally Model C'"""
+    n, ph = y
+    Pn = p["a"] * n + 1.0
+    return (p["f"] * ph * Pn - p["mu"] * n,
+            p["lam"] * ph * (1.0 - ph / p["K"]) - p["f"] * Pn * ph)
+
+
+def fig_decouple():
+    p1 = dict(BASE)
+    p2_same = dict(BASE)
+    p2_diff = dict(f=1.8, a=0.15, lam=7.0, mu=0.2, K=2.5)
+
+    def rhs2(y, ps):
+        pa, pb = ps
+        n1, ph1, n2, ph2 = y
+        d1 = rhs_channel_log((n1, ph1), pa)
+        d2 = rhs_channel_log((n2, ph2), pb)
+        return (*d1, *d2)
+
+    y0 = (2.0, 0.6, 1.0, 0.5)
+    ts, ys_same = rk4(rhs2, y0, (p1, p2_same), T=150, dt=1e-3, every=200)
+    _, ys_diff = rk4(rhs2, y0, (p1, p2_diff), T=150, dt=1e-3, every=200)
+    n1_same = [y[0] for y in ys_same]
+    n1_diff = [y[0] for y in ys_diff]
+    n2_same = [y[2] for y in ys_same]
+    n2_diff = [y[2] for y in ys_diff]
+    maxdiff = max(abs(a - b) for a, b in zip(n1_same, n1_diff))
+    print(f"  Model D decoupling: max|n1(same channel-2) - n1(different "
+          f"channel-2)| = {maxdiff:.3e} over t in [0,150]")
+
+    fig, ax = plt.subplots(1, 2, figsize=(FULL, 2.1))
+    ax[0].plot(ts, n1_same, color=C_PROD, lw=1.4, label="channel 1")
+    ax[0].plot(ts, n1_diff, color=C_PROD, lw=0.8, ls="--",
+               label="channel 1 (channel-2 params changed)")
+    ax[0].set_xlabel("$t$")
+    ax[0].set_ylabel("$n_1$")
+    ax[0].legend(loc="lower right", handlelength=1.6)
+    ax[0].set_title("(a) channel 1 is blind to channel 2", loc="left")
+
+    ax[1].plot(ts, n2_same, color=C_SCR, lw=1.2, label=r"channel 2 (= channel 1's params)")
+    ax[1].plot(ts, n2_diff, color=C_SCR, lw=1.2, ls="--", label="channel 2 (different params)")
+    ax[1].set_xlabel("$t$")
+    ax[1].set_ylabel("$n_2$")
+    ax[1].legend(loc="right", handlelength=1.6)
+    ax[1].set_title("(b) channel 2 does whatever its own parameters say", loc="left")
+    fig.tight_layout(pad=0.3, w_pad=1.8)
+    save(fig, "decouple")
+
+
+# ===========================================================================
+# FIGURE 13 -- Model D': gains from trade across rho
+# ===========================================================================
+
+def ces_u(c, beta, rv):
+    if abs(rv) < 1e-9:
+        return math.prod(ci ** bi for ci, bi in zip(c, beta))
+    return sum(bi * ci ** rv for ci, bi in zip(c, beta)) ** (1.0 / rv)
+
+
+def autarky_alloc(fvec, beta, rv):
+    if abs(rv) < 1e-9:
+        w = list(beta)
+    else:
+        w = [(bi * fi ** rv) ** (1.0 / (1.0 - rv)) for bi, fi in zip(beta, fvec)]
+    tot = sum(w)
+    return [(wi / tot) * fi for wi, fi in zip(w, fvec)]
+
+
+def fig_ces_gains():
+    fA, fB, beta = (2.0, 0.5), (0.5, 2.0), (0.5, 0.5)
+    rhos = np.linspace(-4.0, 0.95, 200)
+    gA, gB = [], []
+    for rv in rhos:
+        cA, cB = autarky_alloc(fA, beta, rv), autarky_alloc(fB, beta, rv)
+        uA, uB = ces_u(cA, beta, rv), ces_u(cB, beta, rv)
+        u_shared = ces_u((fA[0], fB[1]), beta, rv)
+        gA.append(u_shared / uA)
+        gB.append(u_shared / uB)
+    print(f"  CES gains from trade: at rho=-1, gain={np.interp(-1, rhos, gA):.3f}; "
+          f"at rho=0.9, gain={np.interp(0.9, rhos, gA):.3f}")
+
+    fig, ax = plt.subplots(figsize=(COL, 1.95))
+    ax.plot(rhos, gA, color=C_PROD, label="type A / type B (symmetric)")
+    ax.axvline(0.0, color=GREY, ls=":", lw=0.7)
+    ax.text(-0.18, 1.3, "Cobb-Douglas", fontsize=6.5, color="#555555", rotation=90,
+            va="bottom", ha="right")
+    ax.axhline(1.0, color="k", ls="--", lw=0.6)
+    ax.set_xlabel(r"$\rho$   (substitutes $\to$ 0 $\to$ complements)")
+    ax.set_ylabel(r"$u_\mathrm{shared}/u_\mathrm{autarky}$")
+    ax.set_xlim(-4, 1)
+    ax.set_ylim(1, 5)
+    ax.legend(loc="lower left", handlelength=1.4)
+    fig.tight_layout(pad=0.3)
+    save(fig, "ces_gains")
+
+
+# ===========================================================================
+# FIGURE 14 -- the attention bound
+# ===========================================================================
+
+def sharing_gain(M, r, rv):
+    beta = [1.0 / M] * M
+    fvec = [1.0] * M
+    fvec[0] = r
+    c_aut = autarky_alloc(fvec, beta, rv)
+    u_aut = ces_u(c_aut, beta, rv)
+    u_shared = ces_u([r / M] * M, beta, rv)
+    return u_shared / u_aut
+
+
+def fig_attention():
+    a_val, N_val, r_val = 0.4, 20.0, 4.0
+    n_min = 1.0 / (1.0 - a_val)
+    M_max = math.floor(N_val * (1.0 - a_val))
+    Ms = np.arange(1, 16)
+    g_cd = [sharing_gain(int(M), r_val, 1e-6) for M in Ms]
+    g_neg = [sharing_gain(int(M), r_val, -1.0) for M in Ms]
+    print(f"  attention bound: N={N_val}, a={a_val} -> M_max={M_max}; "
+          f"gain(M_max, Cobb-Douglas)={g_cd[M_max - 1]:.3f}")
+
+    fig, ax = plt.subplots(figsize=(COL, 1.95))
+    ax.plot(Ms, g_neg, "o-", color=C_PROD, ms=3, label=r"$\rho=-1$ (complements)")
+    ax.plot(Ms, g_cd, "o-", color=C_SCR, ms=3, label="Cobb--Douglas")
+    ax.axvline(M_max, color=GREY, ls="--", lw=0.8)
+    ax.text(M_max + 0.2, 1.15, r"$M_\mathrm{max}=\lfloor N(1-a)\rfloor$",
+            fontsize=6.8, color="#555555", rotation=90, va="bottom")
+    ax.set_xlabel("$M$   (number of goods)")
+    ax.set_ylabel(r"$u_\mathrm{shared}/u_\mathrm{autarky}$")
+    ax.set_xlim(1, 15)
+    ax.legend(loc="upper left", handlelength=1.4)
+    fig.tight_layout(pad=0.3)
+    save(fig, "attention")
+
+
+# ===========================================================================
+# FIGURE 15 -- Model E: the sorting threshold
+# ===========================================================================
+
+def fdag_uniform(Nv, av):
+    return (math.sqrt(Nv ** 2 * (1 - av ** 2) + 1) - 1) / (Nv * (1 + av))
+
+
+def fig_sorting():
+    a_val = 0.4
+    Ns = np.linspace(1.0, 60, 400)
+    fdag = np.array([fdag_uniform(n, a_val) for n in Ns])
+    asym = math.sqrt((1 - a_val) / (1 + a_val))
+    print(f"  Model E sorting: f_dag(N=60)={fdag[-1]:.4f}, asymptote={asym:.4f}; "
+          f"homogeneous 1-a={1 - a_val:.4f}")
+
+    fig, ax = plt.subplots(figsize=(COL, 1.95))
+    ax.plot(Ns, fdag, color=C_SCR, label=r"$f^\dagger(N)=q^*(N)$ (heterogeneous)")
+    ax.axhline(asym, color=C_SCR, ls=":", lw=0.8)
+    ax.axhline(1 - a_val, color=C_AP, ls="--", lw=0.8,
+               label=r"$1-a$ (homogeneous, $N\to\infty$)")
+    ax.text(3, asym + 0.012, r"$\sqrt{(1-a)/(1+a)}$", fontsize=6.8, color=C_SCR)
+    ax.set_xlabel("$N$")
+    ax.set_ylabel(r"$f^\dagger,\ q^*$")
+    ax.set_ylim(0.3, 0.72)
+    ax.legend(loc="lower right", handlelength=1.4)
+    fig.tight_layout(pad=0.3)
+    save(fig, "sorting")
+
+
+# ===========================================================================
+# FIGURE 16 -- Model E: the inequality sweep
+# ===========================================================================
+
+def het_pareto_root(Nv, av, alv, fbarv):
+    f0v = fbarv * (alv - 1) / alv
+
+    def resid(d):
+        surv = (f0v / d) ** alv
+        Gv = 1.0 - surv
+        m1v = d * alv / (alv - 1) * surv
+        return d * (av * (1 + Nv * Gv) + (1 - av)) - (1 - av) * Nv * m1v
+
+    lo, hi = f0v * (1 + 1e-9), f0v * 500
+    if resid(lo) * resid(hi) > 0:
+        return None
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        if resid(lo) * resid(mid) <= 0:
+            hi = mid
+        else:
+            lo = mid
+    d = 0.5 * (lo + hi)
+    surv = (f0v / d) ** alv
+    Gv = 1.0 - surv
+    Phiv = Nv * d * alv / (alv - 1) * surv
+    return d, Gv, Phiv
+
+
+def equilibrium_exp_het(av, alv, fbarv, lamv):
+    def resid(Nv):
+        r = het_pareto_root(Nv, av, alv, fbarv)
+        Phi = Nv * fbarv if r is None else r[2]
+        return Phi - lamv
+
+    lo, hi = 0.5, 80.0
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        if resid(lo) * resid(mid) <= 0:
+            hi = mid
+        else:
+            lo = mid
+    Nv = 0.5 * (lo + hi)
+    r = het_pareto_root(Nv, av, alv, fbarv)
+    return Nv, (r[1] if r else 0.0)
+
+
+def fig_inequality():
+    a_val, fbar_val, lam_val = 0.4, 0.5, 4.0
+    alphas = np.array([1.3, 1.5, 2, 3, 5, 8, 15, 30, 60, 150])
+    Ns, Qs = [], []
+    for al in alphas:
+        n, q = equilibrium_exp_het(a_val, float(al), fbar_val, lam_val)
+        Ns.append(n)
+        Qs.append(q)
+    Ns, Qs = np.array(Ns), np.array(Qs)
+    print(f"  inequality sweep: alpha=1.3 -> N*={Ns[0]:.3f}, q*={Qs[0]:.3f}; "
+          f"alpha=150 -> N*={Ns[-1]:.3f}, q*={Qs[-1]:.3f} (homogeneous N*=17.5)")
+
+    fig, ax = plt.subplots(figsize=(COL, 1.95))
+    ax.semilogx(alphas, Ns, "o-", color=C_POP, ms=3.5)
+    ax.axhline(17.5, color=C_POP, ls=":", lw=0.7)
+    ax.set_xlabel(r"$\alpha$   (Pareto shape; smaller = heavier tail, mean fixed)")
+    ax.set_ylabel("$N^*$", color=C_POP)
+    ax.tick_params(axis="y", colors=C_POP)
+    ax1 = ax.twinx()
+    ax1.semilogx(alphas, Qs, "s-", color=C_SCR, ms=3.2)
+    ax1.axhline(0.543, color=C_SCR, ls=":", lw=0.7)
+    ax1.set_ylabel("$q^*$", color=C_SCR)
+    ax1.tick_params(axis="y", colors=C_SCR)
+    ax1.spines["top"].set_visible(False)
+    fig.tight_layout(pad=0.3)
+    save(fig, "inequality")
+
+
+# ===========================================================================
+# FIGURE 17 -- Model E, logistic resource: MSY coincidence does not survive
+# ===========================================================================
+
+def Phi_P_uniform(Nv, av):
+    if Nv <= 0:
+        return 0.0
+    d = max(0.0, min(1.0, fdag_uniform(Nv, av)))
+    return Nv * (1 - d ** 2) / 2.0
+
+
+def equilibrium_logistic_het(av, lamv, muv, Kv):
+    def resid(Nv):
+        Phi = Phi_P_uniform(Nv, av)
+        if Phi <= 1e-12:
+            return -1.0
+        return Kv * (1.0 - Phi / lamv) - muv * Nv / Phi
+
+    lo, hi = 1e-6, 200.0
+    if resid(lo) * resid(hi) > 0:
+        return None
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        if resid(lo) * resid(mid) <= 0:
+            hi = mid
+        else:
+            lo = mid
+    Nv = 0.5 * (lo + hi)
+    Phi = Phi_P_uniform(Nv, av)
+    return Nv, Kv * (1.0 - Phi / lamv)
+
+
+def fig_msy_het():
+    """Both curves peak at the SAME (N*, varphi*) = (K*lam/4mu, K/2) -- an
+    exact algebraic identity (sort.py Sec.5a) independent of how the harvest
+    flux Phi_P(N,a) is generated. Locate each curve's a* by solving
+    Phi_P(N_target, a) = lambda/2 directly (one equation, one unknown)
+    rather than searching for the argmax of N(a), which is so flat near the
+    optimum that a naive search is the wrong tool (report Sec.7.6; the same
+    pitfall produced a wrong "71.9%" result on the first pass at this, see
+    sort.py Sec.5).
+    """
+    lamv, muv, Kv, fbar_val = 4.0, 0.2, 1.0, 0.5
+    Ntarget, xtarget = Kv * lamv / (4 * muv), lamv / 2.0
+
+    def solve_a_star(Phi_fn):
+        lo, hi = 1e-7, 1.0 - 1e-9
+        g = lambda av: Phi_fn(Ntarget, av) - xtarget
+        for _ in range(200):
+            mid = 0.5 * (lo + hi)
+            if g(lo) * g(mid) <= 0:
+                hi = mid
+            else:
+                lo = mid
+        return 0.5 * (lo + hi)
+
+    Phi_hom = lambda Nv, av: fbar_val * (av * Nv + 1.0)   # Model C''s P(N), times f
+    a_star_hom = solve_a_star(Phi_hom)
+    a_star_het = solve_a_star(Phi_P_uniform)
+    print(f"  MSY-under-heterogeneity: both curves peak at exactly "
+          f"N*={Ntarget}, phi*/K=0.5 (sort.py Sec.5a theorem); homogeneous "
+          f"a*={a_star_hom:.4f}, heterogeneous a*={a_star_het:.4f}")
+
+    A = np.linspace(0.01, 0.72, 300)
+    N_h, PH_h, N_a, PH_a = [], [], [], []
+    for av in A:
+        n, ph, q, _ = eq_logistic(av, dict(f=fbar_val, a=av, lam=lamv, mu=muv, K=Kv))
+        N_h.append(n)
+        PH_h.append(ph / Kv)
+        r = equilibrium_logistic_het(av, lamv, muv, Kv)
+        N_a.append(r[0] if r else np.nan)
+        PH_a.append((r[1] / Kv) if r else np.nan)
+    N_h, PH_h = np.array(N_h), np.array(PH_h)
+    N_a, PH_a = np.array(N_a), np.array(PH_a)
+
+    fig, ax = plt.subplots(1, 2, figsize=(FULL, 2.3))
+    ax[0].plot(A, N_h, color=C_AP, label="homogeneous ($f=\\bar f$)")
+    ax[0].plot(A, N_a, color=C_BLOB, label="heterogeneous (uniform $G$)")
+    ax[0].plot(a_star_hom, Ntarget, "o", color=C_AP, ms=4.5, zorder=4)
+    ax[0].plot(a_star_het, Ntarget, "o", color=C_BLOB, ms=4.5, zorder=4)
+    ax[0].axhline(Ntarget, color=GREY, ls=":", lw=0.7)
+    ax[0].set_xlabel("$a$")
+    ax[0].set_ylabel("$N^*$")
+    ax[0].legend(loc="lower right", handlelength=1.3)
+    ax[0].set_title(r"(a) same peak $N^*=K\lambda/4\mu$, different $a^*$", loc="left")
+
+    ax[1].plot(A, PH_h, color=C_AP)
+    ax[1].plot(A, PH_a, color=C_BLOB)
+    ax[1].axhline(0.5, color=GREY, ls=":", lw=0.7)
+    ax[1].text(0.05, 0.51, "MSY: $\\varphi^*/K=1/2$", fontsize=6.5, color="#555555")
+    ax[1].plot(a_star_hom, 0.5, "o", color=C_AP, ms=4.5, zorder=4)
+    ax[1].plot(a_star_het, 0.5, "o", color=C_BLOB, ms=4.5, zorder=4)
+    ax[1].set_xlabel("$a$")
+    ax[1].set_ylabel(r"$\varphi^*/K$")
+    ax[1].set_title("(b) both optima sit exactly at MSY", loc="left")
+    fig.tight_layout(pad=0.3, w_pad=2.0)
+    save(fig, "msy_het")
+
+
 if __name__ == "__main__":
     print("figures ->", OUT)
     fig_modelA()
@@ -760,4 +1103,10 @@ if __name__ == "__main__":
     fig_kappa()
     fig_optima()
     fig_logistic()
+    fig_decouple()
+    fig_ces_gains()
+    fig_attention()
+    fig_sorting()
+    fig_inequality()
+    fig_msy_het()
     print("done")
