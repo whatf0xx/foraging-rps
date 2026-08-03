@@ -481,3 +481,14 @@ size $N$ in this variant, given that the attention-bound argument of §2 (which
 relied on $n_k \ge 1/(1-a_k)$ for scrounging to be viable) no longer applies —
 there is no scrounging viability wall when nobody needs to invest effort to
 receive a share.
+
+**How $a_k$ would be chosen to maximise $N$, or to hit per-channel MSY, is
+developed further in [[pigou]].** Headline of that note: with scrounging effort
+gone, $a_k$ stops being a sharing-norm/tactic-choice parameter (its Vickery role)
+and becomes a resource-rent tax rate on a channel's own harvest — $a_k\to1$
+reproduces Gordon's open-access overexploitation, $a_k\to0$ is public-goods
+under-provision, and the population/MSY-optimal $a_k^\ast$ in between is a
+Pigouvian correction landing harvest pressure exactly on $\Phi_k=\lambda_k/2$,
+channel by channel — *provided* the shared attention budget can stretch to cover
+every channel's target simultaneously (§7 of that note works through when it
+can't).
