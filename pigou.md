@@ -173,3 +173,67 @@ commons governance) to borrow from.
    throughout this note — heterogeneity is exactly where $a_k$ started to matter
    for *realised* consumption in §2, not just allocation, so the tax-rate story
    may need a per-type correction rather than one $a_k^\ast$ per channel.
+
+## 8. $a$ is not set by anything in these models
+
+Every model in this whole sequence — A through D″, this note included — treats
+$a$ (or $a_k$) as an exogenous constant. We, the outside analyst, sweep over it
+to find the population- or MSY-optimal value; nothing *inside* any model has an
+agent, a population, or a selection process that sets it. That's fine for a
+comparative-statics question ("if society could dial the norm to any value,
+what's best"), but it says nothing about whether that value is *reachable* or
+*stable* once $a$ is exposed to ordinary individual incentives to defect from
+it — which, per §2 and §6, it now explicitly is: $(1-a_k)$ is a transfer, and
+every agent privately prefers a higher personal $a_k$ than the tax rate assigns.
+
+The obvious next model is an evolutionary/social-learning one: $a$ as a
+group-level cultural trait with some individual-level variance, plus a
+meta-parameter for how much individuals are permitted to deviate from the group
+norm before being corrected (ostracism, conformist transmission — however
+enforcement is modelled) or for how fast the norm itself can drift, and groups
+competing on some fitness measure (comparative population size; imitation
+driven by "envy" of larger/richer neighbours; outright conflict). Discussed
+without building it, with one important reservation:
+
+**The plain version is close to a tautology.** If group-level fitness *is* $N$,
+and $N$ is maximised at $a^\ast_{\text{Pigou}}$ by construction (§4-§6), then
+whichever group's culture drifts nearest $a^\ast_{\text{Pigou}}$ wins — trivially,
+by the same logic already used to derive $a^\ast_{\text{Pigou}}$ in the first
+place. Simulating that just re-derives a closed-form number the long way round
+and would not be worth the cost of building it.
+
+Two variations would *not* be redundant, because they answer a question the
+static optimisation is silent on:
+
+1. **The conformity/ostracism meta-parameter is a threshold question, not a
+   speed-of-convergence question.** The standard result in multi-level/cultural
+   selection theory is that between-group selection can only hold a norm against
+   individual defection if within-group conformity is strong enough relative to
+   the private payoff from defecting; too weak, and defectors (higher personal
+   $a$) win locally faster than group selection can prune them. The interesting
+   output of this version isn't "$a$ converges to $a^\ast_{\text{Pigou}}$,
+   slowly" — it's the *critical* conformity value below which it doesn't, and the
+   population instead collapses toward the open-access extreme ($a\to1$,
+   $\Phi_k$ past $\lambda_k/2$) despite every group notionally "knowing" the
+   efficient rate. That bifurcation doesn't exist anywhere in the static model,
+   since nothing in it can defect.
+2. **Conflict-mediated selection need not select on the same quantity as
+   peacetime efficiency, so it need not land on $a^\ast_{\text{Pigou}}$ at all.**
+   If groups compete on population size, you get $a^\ast_{\text{Pigou}}$ back,
+   trivially, as above. If instead conflict rewards something else — standing
+   surplus available to mobilise, rate of growth rather than steady-state size,
+   whatever actually wins a fight — there's no reason that quantity peaks at the
+   same $a$ as the MSY/population optimum does. The genuinely interesting
+   version of this note's question is whether conflict-mediated selection
+   systematically drags the emergent norm toward a *more* extractive $a$ than
+   what's efficient in peacetime — a real hypothesis in the state-formation /
+   cultural-evolution literature (large-scale conflict selecting for more
+   hierarchical, higher-extraction institutions) that would be worth checking
+   against the literature properly before citing specific sources, in the same
+   spirit as extensions.md §5's caution box.
+
+Net assessment: not worth building as a straightforward "does culture find the
+optimum" demonstration, since it doesn't. Worth building only as a threshold/
+bifurcation result (item 1) or as a claim that conflict and efficiency actively
+diverge (item 2) — both closed threads for now, pending a decision to pursue
+either.
